@@ -1,0 +1,187 @@
+<!--
+    Brittany Smith
+    December 13, 2026
+    Module10.3 Assignment
+    Purpose: Interactive tropical vacation image gallery
+    demonstrating JavaScript onclick event handling.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CSD 340 Web Development with HTML and CSS</title>
+
+    <style>
+        /* General page styling */
+        body {
+            background-color: #f4f1e8;
+            color: #264653;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #264653;
+        }
+
+        h2 {
+            color: #287271;
+        }
+
+        /* Responsive gallery layout */
+        .gallery {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 30px auto;
+        }
+
+        /* Individual image cards */
+        .image-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 12px;
+            width: 380px;
+            max-width: 100%;
+            box-sizing: border-box;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        /* Visual feedback when hovering over an image */
+        .image-card img:hover {
+            opacity: 0.85;
+        }
+
+        .caption {
+            font-weight: bold;
+            color: #287271;
+        }
+
+        .instructions {
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* Navigation back to the landing page */
+        footer {
+            text-align: right;
+            margin-top: 40px;
+        }
+
+        footer a {
+            color: #264653;
+            font-weight: bold;
+        }
+    </style>
+
+    <script>
+        // Switches between two images when the user clicks.
+        // Updates the image source, alternative text, and caption.
+        function changeImage(imageId, captionId,
+                             firstImage, secondImage,
+                             firstCaption, secondCaption) {
+
+            const image = document.getElementById(imageId);
+            const caption = document.getElementById(captionId);
+
+            // Determine which image is currently displayed.
+            if (image.getAttribute("src") === firstImage) {
+                image.src = secondImage;
+                image.alt = secondCaption;
+                caption.textContent = secondCaption;
+            } else {
+                image.src = firstImage;
+                image.alt = firstCaption;
+                caption.textContent = firstCaption;
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    <h1>Assignment 10.3: JavaScript - Part 2</h1>
+
+    <h2>Tropical Escape</h2>
+
+    <p>
+        Explore a tropical getaway by clicking each photograph
+        to reveal another vacation scene.
+    </p>
+
+    <div class="gallery">
+
+        <!-- First interactive image display -->
+        <div class="image-card">
+            <h2>Beach Escape</h2>
+
+            <img id="beachImage"
+                 src="images/beach_01.jpeg"
+                 alt="Beach Escape - Scene 1"
+                 onclick="changeImage(
+                     'beachImage',
+                     'beachCaption',
+                     'images/beach_01.jpeg',
+                     'images/beach02.jpeg',
+                     'Beach Escape - Scene 1',
+                     'Beach Escape - Scene 2'
+                 )">
+
+            <p id="beachCaption" class="caption">
+                Beach Escape - Scene 1
+            </p>
+
+            <p class="instructions">
+                Click the image to change the beach scene.
+            </p>
+        </div>
+
+        <!-- Second interactive image display -->
+        <div class="image-card">
+            <h2>Tropical Adventures</h2>
+
+            <img id="tropicalImage"
+                 src="images/tropical_01.jpg"
+                 alt="Tropical Adventures - Scene 1"
+                 onclick="changeImage(
+                     'tropicalImage',
+                     'tropicalCaption',
+                     'images/tropical_01.jpg',
+                     'images/tropical_02.jpeg',
+                     'Tropical Adventures - Scene 1',
+                     'Tropical Adventures - Scene 2'
+                 )">
+
+            <p id="tropicalCaption" class="caption">
+                Tropical Adventures - Scene 1
+            </p>
+
+            <p class="instructions">
+                Click the image to discover another tropical scene.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Return to the main course landing page -->
+    <footer>
+        <a href="../index.html">Back to Landing Page</a>
+    </footer>
+
+</body>
+</html>
